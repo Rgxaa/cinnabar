@@ -30,6 +30,8 @@ jobs:
       # Parallel codegen without LTO keeps this build affordable; releases use `release`.
       CINNABAR_ANDROID_PROFILE: play
       CARGO_INCREMENTAL: "0"
+      # Compiles the account ownership source in; empty leaves it out.
+      CINNABAR_MSA_CLIENT_ID: ${{ vars.CINNABAR_MSA_CLIENT_ID }}
     steps:
       - uses: actions/checkout@v6
         with:
