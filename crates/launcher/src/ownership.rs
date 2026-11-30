@@ -181,19 +181,14 @@ impl Sources {
 
 /// This build's sources on this device; `store_usable` is the host's probe of whether
 /// [`LOCAL_STORE`] can vouch for installs here. iOS starts without the first-run gate, so it
-/// offers none yet. Android's game activity can start without its setup activity, as when
-/// restored after the process ends, so it offers no account source until it can ask for a
-/// sign-in there.
+/// offers none yet. Android offers the account source too: the setup activity can ask for its
+/// device-code sign-in, so a game installed outside Play, or a Play read that failed, still
+/// passes when the signed-in account holds the Minecraft entitlement.
 #[must_use]
 pub const fn sources(store_usable: bool) -> Sources {
     let platform = if cfg!(target_os = "ios") {
         Sources {
             local_install: None,
-            account: false,
-        }
-    } else if cfg!(target_os = "android") {
-        Sources {
-            local_install: LOCAL_STORE,
             account: false,
         }
     } else {
